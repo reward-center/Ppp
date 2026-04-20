@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Congratulations</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  text-align: center;
+}
+
+/* Container */
+.box {
+  background: white;
+  margin: 40px auto;
+  padding: 30px;
+  max-width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* Judul animasi halus */
+h1 {
+  font-size: 26px;
+  color: #2ecc71;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from {opacity: 0.7;}
+  to {opacity: 1;}
+}
+
+/* Text */
+p {
+  color: #555;
+  font-size: 15px;
+}
+
+/* Tombol */
+.btn {
+  display: block;
+  margin: 15px auto;
+  padding: 15px;
+  width: 90%;
+  text-decoration: none;
+  color: white;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+/* tombol utama */
+.btn-main {
+  background: #e74c3c;
+}
+
+.btn-main:hover {
+  background: #c0392b;
+}
+
+/* tombol kedua */
+.btn-alt {
+  background: #27ae60;
+}
+
+.btn-alt:hover {
+  background: #1e8449;
+}
+
+/* confetti kecil */
+.confetti {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  top: -10px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🎉 Congratulations! 🎉</h1>
+
+<p>You’ve been selected for today’s giveaway.</p>
+
+<p>Follow the instructions and complete the required steps to receive your reward.</p>
+
+<a href="https://appchecker.space/cl/i/271x3k" class="btn btn-main">
+👉 Claim Your Reward
+</a>
+
+<a href="https://preview.mailerlite.io/forms/2279676/185254634617570985/share" class="btn btn-alt">
+👉 Get Updates via Email
+</a>
+
+<p style="font-size:13px; margin-top:10px;">
+⚠️ Limited spots available. Offer may expire soon.
+</p>
+
+</div>
+
+<script>
+function confetti() {
+  const colors = ["#e74c3c","#f1c40f","#2ecc71","#3498db"];
+  for (let i = 0; i < 30; i++) {
+    let el = document.createElement("div");
+    el.className = "confetti";
+    el.style.left = Math.random()*100 + "vw";
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDuration = (Math.random()*3+2)+"s";
+    document.body.appendChild(el);
+  }
+}
+confetti();
+</script>
+
+</body>
+</html>
